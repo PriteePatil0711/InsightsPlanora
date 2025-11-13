@@ -17,6 +17,9 @@ def create_app():
     
     from planora_app.pomodoro.timer_routes import timer_bp   # ✅ pomodoro
     app.register_blueprint(timer_bp)
+
+    from planora_app.insights.routes import insights_bp
+    app.register_blueprint(insights_bp)
     
     from planora_app.notes.notes_routes import notes_bp   
     app.register_blueprint(notes_bp)

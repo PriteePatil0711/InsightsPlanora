@@ -1,14 +1,19 @@
 # planora_app/flashcards/flashcards_services.py
-from google import genai
+# from google import genai
 import os
-from dotenv import load_dotenv
 import re
+from dotenv import load_dotenv
+import google.generativeai as genai
 
 load_dotenv()
-os.environ["GENAI_API_KEY"] = os.getenv("GEMINI_API_KEY")
+
+# Set your API key for Gemini
+genai.api_key = os.getenv("GEMINI_API_KEY")
+
+# os.environ["GENAI_API_KEY"] = os.getenv("GEMINI_API_KEY")
 
 # Initialize client once
-client = genai.Client()
+# client = genai.Client()
 
 def generate_flashcards(user_id: str, text: str) -> list:
     """
@@ -24,10 +29,10 @@ def generate_flashcards(user_id: str, text: str) -> list:
     )
 
     try:
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt
-        )
+        response = genai.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=prompt
+    )
         raw_text = response.text
 
         # Split into lines and clean
